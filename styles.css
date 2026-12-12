@@ -1,0 +1,1663 @@
+/* ==========================================================================
+   Свадебное приглашение: Ольга и Игорь — 10.07.2027
+   Античный бежевый пергамент, пыльная роза, шалфей, акварельные лебеди
+   Полная адаптивность: телефон (390px) · планшет (768px) · ноутбук (1440px+)
+   ========================================================================== */
+
+:root {
+  --espresso: #362820;
+  --mocha: #574234;
+  --beige: #CBB9A4;
+  --blush-sand: #D8C8BC;
+  --oat-cream: #D5C9B1;
+  --parchment: #DBD2C4;
+  --sage: #9DA384;
+  --sage-soft: #A9B895;
+  --olive: #515F41;
+  --gold: #9E8255;
+  --gold-light: #BFA97E;
+  --dusty-rose: #B45A5E;
+  --ivory: #F7F3EC;
+  --paper: #F5F2EE;
+  --white: #FFFFFF;
+
+  --text-main: #362820;
+  --text-muted: #675B4F;
+  --border-gold: rgba(158, 130, 85, 0.34);
+
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --shadow-soft: 0 18px 50px rgba(54, 40, 32, 0.09);
+  --shadow-card: 0 26px 70px rgba(54, 40, 32, 0.15);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background: var(--parchment);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Единый сквозной фон всей страницы по референсу pin.it/3jAIbS4lD (работает плавно на iOS, Android, планшетах и десктопе) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url("assets/page-parchment-bg.jpg") center / cover no-repeat;
+  pointer-events: none;
+}
+
+body.splash-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.container {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 28px);
+  position: relative;
+  z-index: 2;
+}
+
+.container-narrow {
+  max-width: 780px;
+}
+
+/* ==========================================================================
+   1. СТАРТОВЫЙ 3D-КОНВЕРТ (БЕЖЕВЫЙ ТИСНЁНЫЙ + ПЕЧАТЬ ПЫЛЬНОЙ РОЗЫ)
+   ========================================================================== */
+
+.envelope-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #D8CBB8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
+}
+
+.envelope-splash.is-opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.fullscreen-envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  overflow: hidden;
+  padding: 0;
+  display: block;
+}
+
+.fs-env-bottom,
+.fs-env-top {
+  position: absolute;
+  inset: 0;
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+
+.fs-env-bottom svg,
+.fs-env-top svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fs-env-top {
+  z-index: 3;
+  transform-origin: top center;
+}
+
+.envelope-splash.is-opening .fs-env-top {
+  transform: translateY(-108%) rotateX(24deg);
+  opacity: 0.4;
+}
+
+.envelope-splash.is-opening .fs-env-bottom {
+  transform: translateY(44%);
+  opacity: 0;
+}
+
+.fs-env-title-wrap {
+  position: absolute;
+  top: clamp(50px, 11vh, 118px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 560px);
+  text-align: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.fs-env-guest {
+  font-family: var(--font-sans);
+  font-size: clamp(0.68rem, 1.8vw, 0.8rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #4A392B;
+  margin-bottom: 12px;
+  min-height: 1.2em;
+  text-shadow: 0 1px 10px rgba(255, 250, 242, 0.85);
+}
+
+.fs-env-title {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.65rem, 8.2vw, 5.1rem);
+  line-height: 1.06;
+  color: #3E2F22;
+  text-shadow: 0 2px 16px rgba(255, 250, 242, 0.82);
+}
+
+/* Сургучная печать О&И цвета пыльной розы */
+.fs-wax-seal {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(106px, 24vw, 146px);
+  height: clamp(106px, 24vw, 146px);
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 6;
+  box-shadow:
+    0 16px 36px rgba(68, 36, 38, 0.38),
+    0 0 0 2px rgba(212, 147, 148, 0.34);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  animation: sealPulse 2.8s ease-in-out infinite;
+}
+
+.fs-wax-seal img {
+  width: 148%;
+  height: 148%;
+  max-width: none;
+  object-fit: cover;
+  transform: translate(-16.2%, -16.2%);
+}
+
+.fullscreen-envelope:hover .fs-wax-seal {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.envelope-splash.is-opening .fs-wax-seal {
+  transform: translate(-50%, -50%) scale(1.32);
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes sealPulse {
+  0%, 100% {
+    box-shadow:
+      0 16px 36px rgba(68, 36, 38, 0.38),
+      0 0 0 0 rgba(180, 90, 94, 0.42);
+  }
+  50% {
+    box-shadow:
+      0 20px 44px rgba(68, 36, 38, 0.46),
+      0 0 0 14px rgba(180, 90, 94, 0);
+  }
+}
+
+.fs-env-hint {
+  position: absolute;
+  bottom: clamp(34px, 7.5vh, 76px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  font-family: var(--font-sans);
+  font-size: clamp(0.66rem, 1.8vw, 0.74rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #4A392B;
+  text-align: center;
+  line-height: 1.7;
+  width: min(86vw, 360px);
+  text-shadow: 0 1px 12px rgba(255, 250, 242, 0.9);
+  transition: opacity 0.4s ease;
+}
+
+.envelope-splash.is-opening .fs-env-hint {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   ПЛАВАЮЩИЕ КНОПКИ (ЗВУК И RSVP)
+   ========================================================================== */
+
+.music-fab {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(158, 130, 85, 0.44);
+  background: rgba(247, 243, 236, 0.9);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(54, 40, 32, 0.14);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.music-fab:hover {
+  transform: scale(1.06);
+  background: var(--white);
+}
+
+.music-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 15px;
+}
+
+.music-bars i {
+  display: block;
+  width: 2.5px;
+  background: var(--gold);
+  border-radius: 2px;
+  height: 6px;
+  transition: height 0.2s ease;
+}
+
+.music-fab.is-playing .music-bars i:nth-child(1) { animation: eqBar 0.9s ease-in-out infinite; }
+.music-fab.is-playing .music-bars i:nth-child(2) { animation: eqBar 0.7s ease-in-out 0.2s infinite; }
+.music-fab.is-playing .music-bars i:nth-child(3) { animation: eqBar 1.1s ease-in-out 0.1s infinite; }
+
+@keyframes eqBar {
+  0%, 100% { height: 5px; }
+  50% { height: 15px; }
+}
+
+.floating-rsvp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 88;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--olive);
+  color: var(--ivory);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 30px rgba(81, 95, 65, 0.34);
+  transition: transform 0.3s ease, opacity 0.35s ease, background 0.25s ease;
+}
+
+.floating-rsvp:hover {
+  transform: translateY(-2px);
+  background: var(--espresso);
+}
+
+/* ==========================================================================
+   2. HERO: НЕО-БАРОЧНАЯ КАРТОЧКА НА СКВОЗНОМ АНТИЧНОМ ПЕРГАМЕНТЕ
+   ========================================================================== */
+
+.hero-villa-section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 3.6vh, 44px) clamp(14px, 3vw, 24px);
+  overflow: hidden;
+  background: transparent;
+}
+
+.hero-sunlight-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 252, 246, 0.26) 0%, rgba(94, 82, 68, 0.12) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-villa-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rococo-card {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(circle at 30% 15%, rgba(255, 254, 250, 0.94), rgba(246, 241, 232, 0.96) 72%);
+  border-radius: clamp(86px, 18vw, 170px) / clamp(48px, 10vw, 90px);
+  padding: clamp(16px, 3vw, 26px) clamp(14px, 2.8vw, 22px);
+  box-shadow:
+    0 34px 80px rgba(54, 40, 32, 0.2),
+    0 4px 18px rgba(54, 40, 32, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(166, 139, 94, 0.58);
+}
+
+.rococo-inner-frame {
+  border: 1px solid rgba(166, 139, 94, 0.52);
+  border-radius: clamp(76px, 16vw, 152px) / clamp(42px, 9vw, 76px);
+  padding: clamp(24px, 4.2vh, 42px) clamp(16px, 4.5vw, 48px);
+  text-align: center;
+  position: relative;
+}
+
+.rococo-inner-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 0.75px solid rgba(166, 139, 94, 0.28);
+  border-radius: clamp(72px, 15vw, 146px) / clamp(38px, 8.5vw, 72px);
+  pointer-events: none;
+}
+
+.rococo-ornament {
+  width: min(220px, 62%);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  opacity: 0.92;
+}
+
+.rococo-ornament-top { margin-bottom: -12px; position: relative; z-index: 2; }
+.rococo-ornament-bottom { margin-top: -12px; position: relative; z-index: 2; }
+
+.rococo-micro-top {
+  font-family: var(--font-serif);
+  font-size: clamp(0.68rem, 1.9vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: clamp(12px, 2.2vh, 18px);
+}
+
+.rococo-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 0.92;
+  margin-bottom: clamp(14px, 2.2vh, 18px);
+}
+
+.rococo-name-first,
+.rococo-name-second {
+  font-size: clamp(2.8rem, 9vw, 4.25rem);
+  letter-spacing: 0.01em;
+}
+
+.rococo-amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 3.6vw, 2.1rem);
+  color: var(--gold-light);
+  margin: 2px 0;
+}
+
+.rococo-invite-line {
+  font-family: var(--font-serif);
+  font-size: clamp(0.72rem, 2vw, 0.82rem);
+  letter-spacing: 0.18em;
+  line-height: 1.65;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: clamp(14px, 2.2vh, 18px);
+}
+
+.rococo-date-lockup {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: 340px;
+  margin: 0 auto clamp(14px, 2.2vh, 18px);
+  padding: 4px 0;
+}
+
+.date-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px clamp(6px, 2vw, 12px);
+}
+
+.date-col-center {
+  border-left: 1px solid rgba(158, 130, 85, 0.5);
+  border-right: 1px solid rgba(158, 130, 85, 0.5);
+  padding: 2px clamp(14px, 4vw, 24px);
+}
+
+.date-side-text {
+  font-family: var(--font-serif);
+  font-size: clamp(0.76rem, 2.2vw, 0.88rem);
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+}
+
+.date-month {
+  font-family: var(--font-serif);
+  font-size: clamp(0.72rem, 2vw, 0.82rem);
+  letter-spacing: 0.24em;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+
+.date-day {
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 6vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.rococo-time {
+  font-family: var(--font-serif);
+  font-size: clamp(0.74rem, 2vw, 0.82rem);
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.rococo-venue-script {
+  font-family: var(--font-script);
+  font-size: clamp(1.7rem, 5.2vw, 2.3rem);
+  color: var(--gold);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.rococo-city {
+  font-family: var(--font-sans);
+  font-size: clamp(0.6rem, 1.7vw, 0.66rem);
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.rococo-tiny-flourish {
+  width: 90px;
+  height: 16px;
+  margin: 0 auto;
+  display: block;
+}
+
+.hero-scroll-cue {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(247, 243, 236, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(158, 130, 85, 0.38);
+  color: var(--espresso);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.hero-scroll-cue:hover {
+  transform: translateY(2px);
+  background: var(--white);
+}
+
+/* ==========================================================================
+   ОБЩИЕ СЕКЦИИ (ПРОЗРАЧНЫЕ / ВОЗДУШНЫЕ ПОВЕРХ СКВОЗНОГО ФОНА)
+   ========================================================================== */
+
+.section {
+  position: relative;
+  padding: clamp(64px, 9vw, 112px) 0;
+  overflow: hidden;
+}
+
+.glass-paper-section {
+  background: linear-gradient(180deg, rgba(247, 243, 236, 0.66) 0%, rgba(247, 243, 236, 0.78) 50%, rgba(247, 243, 236, 0.64) 100%);
+  border-top: 1px solid rgba(158, 130, 85, 0.18);
+  border-bottom: 1px solid rgba(158, 130, 85, 0.18);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 5vw, 3.15rem);
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: var(--espresso);
+  margin-bottom: 18px;
+  line-height: 1.15;
+}
+
+.section-subtitle {
+  max-width: 580px;
+  margin: 0 auto 36px;
+  text-align: center;
+  font-size: clamp(0.88rem, 2.2vw, 0.96rem);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.sprig-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.sprig-divider span {
+  height: 1px;
+  width: 64px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+
+.hairline-sep {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(180deg, transparent, var(--gold-light), transparent);
+  margin: 36px auto 34px;
+}
+
+.botanical-parallax {
+  position: absolute;
+  width: clamp(90px, 15vw, 200px);
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+
+.botanical-left { top: 36px; left: -14px; }
+.botanical-right { top: 28px; right: -14px; }
+
+/* ==========================================================================
+   3. ПРИВЕТСТВИЕ И КАЛЕНДАРЬ
+   ========================================================================== */
+
+.greeting-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6.5vw, 3.8rem);
+  text-align: center;
+  color: var(--gold);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.greeting-copy {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 2.4vw, 1.32rem);
+  line-height: 1.7;
+  color: var(--espresso);
+}
+
+.calendar-card {
+  max-width: 440px;
+  margin: 26px auto 28px;
+  padding: clamp(20px, 4vw, 28px) clamp(14px, 3.5vw, 24px);
+  background: rgba(255, 253, 249, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-gold);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px 4px;
+  text-align: center;
+}
+
+.calendar-weekdays {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(158, 130, 85, 0.22);
+}
+
+.calendar-weekdays span {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.calendar-days span {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--espresso);
+  position: relative;
+}
+
+.calendar-days .wedding-day {
+  background: var(--dusty-rose);
+  color: var(--white);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  margin: 0 auto;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(180, 90, 94, 0.36);
+}
+
+.day-heart {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--dusty-rose);
+  background: var(--ivory);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(54, 40, 32, 0.14);
+}
+
+.calendar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+  text-align: center;
+}
+
+.btn-outline {
+  border-color: rgba(158, 130, 85, 0.58);
+  background: rgba(255, 253, 249, 0.8);
+  color: var(--espresso);
+}
+
+.btn-outline:hover {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--ivory);
+}
+
+.btn-primary {
+  background: var(--olive);
+  color: var(--ivory);
+  box-shadow: 0 12px 28px rgba(81, 95, 65, 0.26);
+}
+
+.btn-primary:hover {
+  background: var(--espresso);
+  transform: translateY(-1px);
+}
+
+.btn-full {
+  width: 100%;
+  padding: 16px 28px;
+}
+
+/* ==========================================================================
+   4. МЕСТО ПРОВЕДЕНИЯ (РЕСТОРАН «ШЕРРИ»)
+   ========================================================================== */
+
+.venue-section {
+  background: rgba(226, 217, 203, 0.42);
+}
+
+.venue-showcase {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: clamp(26px, 5vw, 52px);
+  align-items: center;
+  margin-top: 26px;
+}
+
+.venue-photo-card {
+  position: relative;
+}
+
+.photo-zoom-frame {
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-card);
+  background: var(--ivory);
+}
+
+.photo-zoom-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-zoom-frame:hover img {
+  transform: scale(1.04);
+}
+
+.map-circle-btn {
+  position: absolute;
+  right: -14px;
+  bottom: -18px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--dusty-rose);
+  color: var(--ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 32px rgba(180, 90, 94, 0.36);
+  border: 3px solid var(--ivory);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.map-circle-btn:hover {
+  transform: scale(1.07);
+  background: var(--olive);
+}
+
+.venue-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.venue-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 4vw, 2.55rem);
+  font-weight: 400;
+  color: var(--espresso);
+  margin-bottom: 8px;
+}
+
+.venue-address {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--olive);
+  margin-bottom: 14px;
+}
+
+.venue-note {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.venue-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+}
+
+.venue-site-link {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--mocha);
+  border-bottom: 1px solid rgba(87, 66, 52, 0.4);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.venue-site-link:hover {
+  color: var(--dusty-rose);
+  border-color: var(--dusty-rose);
+}
+
+/* ==========================================================================
+   5. СКВОЗНАЯ АПЕРТУРА ПРИ ПРОКРУТКЕ
+   ========================================================================== */
+
+.scroll-aperture {
+  position: relative;
+  height: clamp(200px, 32vh, 320px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aperture-photo {
+  position: absolute;
+  inset: -18% 0;
+  background: url("assets/couple-villa.jpg") center 42% / cover no-repeat;
+  will-change: transform;
+}
+
+.aperture-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  background: rgba(54, 40, 32, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aperture-overlay span {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 4.4vw, 2.6rem);
+  letter-spacing: 0.34em;
+  color: var(--ivory);
+  font-weight: 300;
+  padding: 10px 26px;
+  border-top: 1px solid rgba(247, 243, 236, 0.55);
+  border-bottom: 1px solid rgba(247, 243, 236, 0.55);
+}
+
+/* ==========================================================================
+   6. ПРОГРАММА ДНЯ
+   ========================================================================== */
+
+.timing-draft-note {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 34px;
+}
+
+.editorial-schedule {
+  background: rgba(255, 253, 249, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-gold);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  border-bottom: 1px solid rgba(158, 130, 85, 0.25);
+}
+
+.schedule-row:last-child { border-bottom: none; }
+
+.schedule-time-col {
+  padding: 26px 22px;
+  border-right: 1px solid rgba(158, 130, 85, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(245, 240, 232, 0.56);
+}
+
+.schedule-time {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.2vw, 2rem);
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.schedule-tag {
+  margin-top: 6px;
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+}
+
+.schedule-info-col {
+  padding: 26px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.schedule-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.28rem, 2.6vw, 1.48rem);
+  font-weight: 500;
+  color: var(--espresso);
+  margin-bottom: 6px;
+}
+
+.schedule-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   7. ДРЕСС-КОД (ШЁЛК + 7 ОТТЕНКОВ, 3-Й — БЕЖЕВЫЙ)
+   ========================================================================== */
+
+.dresscode-silk-section {
+  background: rgba(245, 242, 238, 0.9);
+  padding: 0;
+}
+
+.silk-drape {
+  width: 100%;
+  height: clamp(72px, 12vw, 146px);
+  background: url("assets/silk-sage-champagne.jpg") center / cover no-repeat;
+  position: relative;
+}
+
+.silk-drape-top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(245, 242, 238, 0.04) 20%, rgba(245, 242, 238, 0.94) 100%);
+}
+
+.silk-drape-bottom { background-position: center bottom; }
+
+.silk-drape-bottom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(245, 242, 238, 0.06) 20%, rgba(245, 242, 238, 0.94) 100%);
+}
+
+.dresscode-inner {
+  padding-top: clamp(28px, 4.5vw, 52px);
+  padding-bottom: clamp(32px, 4.5vw, 56px);
+}
+
+.dresscode-title { letter-spacing: 0.2em; }
+
+/* Flex-сетка: 7 в ряд на десктопе/планшете и идеально отцентрированные 4+3 на телефоне */
+.palette-swatches-7 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px clamp(12px, 2.2vw, 22px);
+  max-width: 680px;
+  margin: 0 auto 24px;
+}
+
+.swatch {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 4px;
+  width: clamp(68px, 11vw, 76px);
+  transition: transform 0.28s ease;
+}
+
+.swatch-dot {
+  width: clamp(46px, 7vw, 60px);
+  height: clamp(46px, 7vw, 60px);
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow:
+    0 10px 22px rgba(54, 40, 32, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.42);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.swatch:hover .swatch-dot,
+.swatch.is-active .swatch-dot {
+  transform: scale(1.12);
+  box-shadow:
+    0 14px 28px rgba(54, 40, 32, 0.24),
+    0 0 0 3px var(--paper),
+    0 0 0 5px var(--gold);
+}
+
+.swatch-name {
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.swatch.is-active .swatch-name {
+  color: var(--espresso);
+  font-weight: 600;
+}
+
+.swatch-caption {
+  max-width: 560px;
+  margin: 0 auto 24px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(158, 130, 85, 0.28);
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.4vw, 1.14rem);
+  color: var(--espresso);
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dresscode-mood-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.dresscode-mood-strip i {
+  font-style: normal;
+  color: var(--dusty-rose);
+}
+
+/* ==========================================================================
+   8. МГНОВЕНИЯ (КОЛЛАЖ 1+2 + ЛАЙТБОКС)
+   ========================================================================== */
+
+.moments-section {
+  background: rgba(226, 217, 203, 0.42);
+}
+
+.moments-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  grid-template-rows: 260px 260px;
+  gap: 18px;
+}
+
+.moment-tile {
+  padding: 0;
+  cursor: zoom-in;
+}
+
+.moment-hero {
+  grid-row: 1 / span 2;
+}
+
+/* ==========================================================================
+   9. АНКЕТА ГОСТЯ (RSVP)
+   ========================================================================== */
+
+.rsvp-form {
+  background: rgba(255, 253, 249, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-gold);
+  border-radius: 22px;
+  padding: clamp(22px, 4vw, 42px);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label,
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--espresso);
+  letter-spacing: 0.02em;
+}
+
+.form-group input[type="text"] {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(158, 130, 85, 0.38);
+  background: var(--ivory);
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--espresso);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.form-group input[type="text"]:focus {
+  outline: none;
+  border-color: var(--olive);
+  background: var(--white);
+}
+
+.guest-fields-card {
+  padding: clamp(14px, 3vw, 18px);
+  border-radius: 16px;
+  background: rgba(247, 243, 236, 0.78);
+  border: 1px solid rgba(158, 130, 85, 0.24);
+}
+
+.guest-fields-title {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.name-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.radio-pills,
+.checkbox-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.radio-pill,
+.check-pill {
+  position: relative;
+  cursor: pointer;
+}
+
+.radio-pill input,
+.check-pill input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio-pill span,
+.check-pill span {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(158, 130, 85, 0.4);
+  background: var(--ivory);
+  font-size: 0.84rem;
+  color: var(--espresso);
+  transition: all 0.2s ease;
+}
+
+.radio-pill input:checked + span,
+.check-pill input:checked + span {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--ivory);
+}
+
+.rsvp-success {
+  background: rgba(255, 253, 249, 0.92);
+  border: 1px solid var(--border-gold);
+  border-radius: 22px;
+  padding: 40px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.success-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--olive);
+  color: var(--ivory);
+  font-size: 1.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rsvp-success h3 {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.rsvp-success p {
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+/* ==========================================================================
+   10. ОБЩИЙ ФОТОАЛЬБОМ
+   ========================================================================== */
+
+.chat-section {
+  background: rgba(226, 217, 203, 0.42);
+  padding-top: 52px;
+  padding-bottom: 64px;
+}
+
+.chat-card {
+  background: rgba(255, 253, 249, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-gold);
+  border-radius: 22px;
+  padding: clamp(28px, 5vw, 46px) clamp(20px, 4vw, 40px);
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.chat-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.8vw, 2.3rem);
+  font-weight: 400;
+  color: var(--espresso);
+  margin-bottom: 12px;
+}
+
+.chat-copy {
+  max-width: 540px;
+  margin: 0 auto 20px;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.chat-pending-badge {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(158, 130, 85, 0.45);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+/* ==========================================================================
+   11. ФИНАЛ: АКВАРЕЛЬНОЕ ОЗЕРО С ЛЕБЕДЯМИ (РЕФЕРЕНС pin.it/6QlN5OZa1)
+   ========================================================================== */
+
+.footer-section {
+  position: relative;
+  min-height: clamp(560px, 78vh, 760px);
+  padding: clamp(72px, 9vw, 110px) 0 clamp(210px, 28vh, 290px);
+  text-align: center;
+  color: var(--espresso);
+  overflow: hidden;
+  background: #F9F6EE;
+  border-top: 1px solid rgba(158, 130, 85, 0.24);
+}
+
+.footer-swans-bg {
+  position: absolute;
+  inset: 0;
+  background: url("assets/footer-swans-wide.jpg") center bottom / cover no-repeat;
+  z-index: 0;
+}
+
+.footer-swans-feather {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(249, 246, 238, 0.72) 0%, rgba(249, 246, 238, 0.34) 44%, rgba(249, 246, 238, 0.02) 72%, rgba(249, 246, 238, 0) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.footer-content {
+  position: relative;
+  z-index: 2;
+}
+
+.footer-monogram-converge {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 14px;
+  font-family: var(--font-script);
+  font-size: clamp(3.3rem, 9vw, 5.2rem);
+  color: var(--gold);
+  margin-bottom: 18px;
+  text-shadow: 0 2px 16px rgba(255, 252, 246, 0.9);
+}
+
+.footer-monogram-converge .mono-amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.56em;
+  color: var(--dusty-rose);
+}
+
+.footer-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--mocha);
+  margin-bottom: 20px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(66px, 114px));
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.countdown-cell {
+  padding: 16px 8px;
+  border-radius: 16px;
+  background: rgba(255, 253, 249, 0.8);
+  border: 1px solid rgba(158, 130, 85, 0.36);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 26px rgba(94, 82, 68, 0.1);
+}
+
+.cd-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--espresso);
+}
+
+.cd-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.64rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.footer-names {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.6vw, 1.18rem);
+  letter-spacing: 0.2em;
+  color: var(--espresso);
+  margin-bottom: 22px;
+  text-shadow: 0 1px 12px rgba(255, 252, 246, 0.95);
+}
+
+.demo-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.82);
+  border: 1px solid rgba(158, 130, 85, 0.28);
+  backdrop-filter: blur(8px);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.demo-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(158, 130, 85, 0.4);
+  background: rgba(247, 243, 236, 0.9);
+  color: var(--espresso);
+  font-size: 0.68rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.demo-btn:hover {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--ivory);
+}
+
+/* ==========================================================================
+   ЛАЙТБОКС И СКРОЛЛ-АНИМАЦИИ
+   ========================================================================== */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(34, 26, 22, 0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox img {
+  max-width: min(94vw, 960px);
+  max-height: 86vh;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.reveal,
+.reveal-zoom {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-zoom {
+  transform: scale(0.96) translateY(14px);
+}
+
+.reveal.is-visible,
+.reveal-zoom.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   АДАПТИВНОСТЬ: ПЛАНШЕТЫ (<= 960px) И ТЕЛЕФОНЫ (<= 640px)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .venue-showcase {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .map-circle-btn {
+    right: 14px;
+    bottom: -20px;
+  }
+
+  .moments-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 260px 220px;
+  }
+
+  .moment-hero {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  /* На планшетах в портрете и телефонах ставим вертикальный оригинал акварельных лебедей */
+  .footer-swans-bg {
+    background-image: url("assets/footer-swans-vertical.jpg");
+    background-position: center bottom;
+    background-size: cover;
+  }
+
+  .footer-section {
+    min-height: 660px;
+    padding-bottom: 240px;
+  }
+
+  .schedule-row {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-time-col {
+    border-right: none;
+    border-bottom: 1px solid rgba(158, 130, 85, 0.22);
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 15px 20px;
+  }
+
+  .schedule-info-col {
+    padding: 18px 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .moments-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .moment-hero {
+    grid-column: auto;
+  }
+
+  .moment-tile img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .name-pair-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(4, minmax(60px, 1fr));
+    gap: 8px;
+  }
+
+  .countdown-cell {
+    padding: 12px 4px;
+    border-radius: 12px;
+  }
+
+  .demo-switcher {
+    border-radius: 16px;
+    padding: 10px 12px;
+  }
+
+  .floating-rsvp {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    text-align: center;
+    padding: 12px 16px;
+  }
+
+  .calendar-actions .btn,
+  .venue-links .btn {
+    width: 100%;
+  }
+
+  .venue-links {
+    justify-content: center;
+  }
+}
